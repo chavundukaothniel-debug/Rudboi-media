@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -25,7 +26,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: Rudboi-player-main
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Build web app
         working-directory: Rudboi-player-main
