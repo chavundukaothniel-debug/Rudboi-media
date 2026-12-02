@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -40,6 +39,16 @@ jobs:
       - name: App icon + permissions + audio settings
         working-directory: Rudboi-player-main
         run: node scripts/prepare-android.mjs
+
+      - name: Fix launcher icons
+        working-directory: Rudboi-player-main
+        run: |
+          RES=android/app/src/main/res
+          rm -f $RES/mipmap-anydpi*/*.png
+          for d in $RES/mipmap-*; do
+            case $d in *anydpi*) continue;; esac
+            cp public/pwa-maskable-512x512.png $d/ic_launcher_foreground.png
+          done
 
       - name: Sync web assets
         working-directory: Rudboi-player-main
